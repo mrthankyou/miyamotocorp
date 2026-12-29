@@ -78,7 +78,7 @@ h1, h2 { font-weight: var(--bold); text-wrap: balance; }
 .text p, .text li, .summary { max-width: var(--measure); }
 .text > * { margin-bottom: var(--line); }
 .text h2 { margin-top: calc(2 * var(--line)); margin-bottom: calc(0.5 * var(--line)); }
-.text a, .summary a { color: var(--accent); }
+.text a, .summary a, .more a { color: var(--accent); }
 .text li { position: relative; padding-left: 1.2em; margin-bottom: calc(0.5 * var(--line)); }
 .text li::before { content: ""; position: absolute; left: 0; top: calc(0.5 * var(--line) - 1px); width: 0.6em; height: 2px; background: var(--accent); }
 
@@ -112,6 +112,7 @@ pre code { font-size: 14px; line-height: 22px; overflow-wrap: normal; }
 .post h2 { max-width: 21em; }
 .role { font-weight: var(--bold); }
 .job .summary { margin-top: 14px; }
+.more { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; }
 
 /* ---------- Computer: 8 columns, and rows of 6 text lines ---------- */
 @media (min-width: 900px) {
