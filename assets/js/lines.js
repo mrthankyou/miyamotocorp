@@ -1,6 +1,20 @@
-// Keeps every line of text to at most 10 words.
+// Two jobs: long lines of code wrap, and every line of text has at most 10 words.
 // The column width does most of the work. This adds a break after word 10 when short words fit an 11th.
 (function () {
+  // Code: one block for each line, so that a long line wraps with an indent and never scrolls.
+  document.querySelectorAll('pre:not(.wrap) code').forEach(code => {
+    if (code.children.length) return;
+    const lines = code.textContent.replace(/\n$/, '').split('\n');
+    code.textContent = '';
+    lines.forEach((text, i) => {
+      const line = document.createElement('span');
+      line.className = 'ln';
+      line.style.setProperty('--in', text.match(/^ */)[0].length);
+      line.textContent = text + (i < lines.length - 1 ? '\n' : '');
+      code.append(line);
+    });
+  });
+
   const MAX = 10, SEL = '.text p, .text li, .summary, .note, figcaption, h1, h2';
   function firstExtraWord(el) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

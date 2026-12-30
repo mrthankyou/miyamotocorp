@@ -17,17 +17,20 @@ The read time is 238 words per minute, in full minutes. Code, tables and lists c
 
 ## Add a project
 
-1. In `projects.html`, copy one `<section class="job">` block and keep the newest project first.
-2. Change the year, the name, the short line, the text and the links.
-3. For a small project, use `<section class="job small">`. It shows as an indented note.
-4. When an article about a project is out, replace its `<span>` line with a link to the article.
+`projects.html` has three sections: Projects (tools that you created), Contributions and Articles.
+
+1. Copy one `<article class="item">` block in the correct section. Keep the newest one first.
+2. Change the name, your role, the year, the text and the links.
+3. When an article about a project is out, add a link to it beside "Code".
 
 ## Change the look
 
 - Colors, text size and line width are at the top of `assets/css/style.css`.
 - Your logo is `assets/img/logo.jpg`. If your logo has a different name, change that name in each HTML file.
-- `assets/js/lines.js` keeps each line of text to 10 words or fewer.
+- `assets/js/lines.js` keeps each line of text to 10 words or fewer. It also wraps long lines of code on small screens.
+- Code blocks are wider than the text, so that long lines fit. Pictures and tables are as wide as the text.
 - The sidebar and the top links are in each HTML file. If you change them, change every file.
+- Browsers keep the old look for about 10 minutes. To show a change at once, raise the number after `?v=` in each HTML file.
 
 ## What is not on the website
 

@@ -90,9 +90,9 @@ h1, h2 { font-weight: var(--bold); text-wrap: balance; }
 .text ol > li::before { content: counter(item) "."; top: 0; width: auto; height: auto; background: none; color: var(--accent); }
 .text blockquote { max-width: var(--measure); padding-left: 18px; border-left: 2px solid var(--accent); }
 
-/* Pictures, tables and code are as wide as the text.
+/* Pictures and tables are as wide as the text.
    Change --wide at the top of this file to make them wider. */
-.text figure, .text pre, .text .table { max-width: var(--wide); }
+.text figure, .text .table, pre.wrap { max-width: var(--wide); }
 .text figure img { width: 100%; border: 1px solid var(--rule); }
 figcaption { max-width: 26em; margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--soft); }
 
@@ -104,8 +104,11 @@ th:first-child, td:first-child { padding-left: 0; text-align: left; white-space:
 
 pre { padding: 18px 18px; background: var(--code); tab-size: 4; }
 code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: break-word; font-variant-ligatures: none; }
-pre code { font-size: 14px; line-height: 22px; overflow-wrap: normal; }
+pre code { font-size: 13px; line-height: 21px; overflow-wrap: normal; }
 pre.wrap { white-space: pre-wrap; }
+/* When the window is too narrow for a line of code, the line wraps with an indent.
+   lines.js makes one .ln for each line. */
+.ln { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc((var(--in) + 2) * 1ch); text-indent: calc((var(--in) + 2) * -1ch); }
 
 .back { margin-top: calc(2 * var(--line)); }
 .note { max-width: 24em; margin-top: var(--line); font-size: 14px; color: var(--soft); }
@@ -122,13 +125,13 @@ pre.wrap { white-space: pre-wrap; }
 .role { font-weight: var(--bold); }
 .job .summary { margin-top: 14px; }
 .more { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; }
-.more + .more { margin-top: 0; }
-.more span { color: var(--soft); }
-.more b { font-weight: inherit; white-space: nowrap; }
-/* A small project: an indented note */
-.small > div { margin-left: 24px; padding-left: 18px; border-left: 2px solid var(--accent); }
-.small h2 { font-size: 17px; }
-.small .summary { margin-top: 0; font-size: 15px; }
+
+/* Projects page: the section name is on the left, the projects are on the right */
+.sec h2 { font-size: clamp(13px, 1.45vw, 17px); line-height: var(--line); }
+.sec h3 { font-size: 22px; line-height: var(--line); font-weight: var(--bold); text-wrap: balance; }
+.sec h3 a { color: var(--accent); }
+.item .summary { margin-top: 14px; }
+.item + .item { margin-top: calc(2 * var(--line)); }
 
 /* ---------- Computer: 8 columns, and list rows of 4 text lines ---------- */
 @media (min-width: 900px) {
@@ -146,7 +149,7 @@ pre.wrap { white-space: pre-wrap; }
   main { grid-column: 3 / 9; }
 
   /* The date is in the first of 6 columns, and the text is in the others */
-  .post, .job {
+  .post, .job, .sec {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--gap);
@@ -154,14 +157,18 @@ pre.wrap { white-space: pre-wrap; }
   }
   .date { grid-column: 1; white-space: nowrap; }
   .job .date { white-space: normal; }
-  .post > div, .job > div { grid-column: 2 / 7; }
+  .post > div, .job > div, .sec > div { grid-column: 2 / 7; }
   .post > div { min-height: calc(4 * var(--line)); }
   .job { margin-bottom: calc(2 * var(--line)); }
+  .sec { margin-bottom: calc(3 * var(--line)); }
 
   .head { position: relative; margin-bottom: calc(2 * var(--line)); }
   .head .date { position: absolute; left: 0; top: 7px; }
   .head h1, .head .facts, .text, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
+  /* Code uses all 6 columns, so it starts one column before the text */
+  .text > pre:not(.wrap) { margin-left: calc((100% + var(--gap)) / -5); }
 }
+@media (min-width: 1340px) { pre code { font-size: 14px; line-height: 22px; } }
 
 /* ---------- Phone and small screens ---------- */
 @media (max-width: 899px) {
@@ -176,8 +183,12 @@ pre.wrap { white-space: pre-wrap; }
   .top ul { gap: 28px; }
   .top a { display: block; padding: 8px 0; }
   .post, .job { margin-bottom: 44px; }
+  .sec { margin-bottom: 56px; }
+  .sec h2 { font-size: 17px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
   .head { margin-bottom: 28px; }
   .head h1 { font-size: 30px; line-height: 38px; }
+  pre { padding: 14px; }
+  pre code { font-size: 12px; line-height: 20px; }
   table { font-size: 14px; }
   th, td { padding-left: 10px; }
 }
