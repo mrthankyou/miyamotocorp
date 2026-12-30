@@ -6,7 +6,7 @@ Run it after you add or change an article:  python3 read-time.py
 It counts the words in the article text: headings, lists, tables, picture notes and code too.
 It does not count the title, or a last section with the heading "Sources" or "References".
 """
-import math, re
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -67,7 +67,7 @@ def main():
     for f in sorted((HERE / 'articles').glob('*.html')):
         page = f.read_text(encoding='utf-8')
         n = words(page)
-        minutes = max(1, math.ceil(n / WORDS_PER_MINUTE))
+        minutes = max(1, n // WORDS_PER_MINUTE)
         label[f'articles/{f.name}'] = f'<span class="read">{minutes} min read</span>'
         write(f, page, READ.sub(label[f'articles/{f.name}'], page, count=1))
         note = '' if READ.search(page) else '  (no <span class="read"> on this page)'

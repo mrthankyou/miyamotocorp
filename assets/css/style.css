@@ -52,7 +52,7 @@ body {
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-ul { list-style: none; }
+ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2 { font-weight: var(--bold); text-wrap: balance; }
 
@@ -78,9 +78,17 @@ h1, h2 { font-weight: var(--bold); text-wrap: balance; }
 .text p, .text li, .summary { max-width: var(--measure); }
 .text > * { margin-bottom: var(--line); }
 .text h2 { margin-top: calc(2 * var(--line)); margin-bottom: calc(0.5 * var(--line)); }
+.text h3 { margin-top: calc(1.5 * var(--line)); margin-bottom: calc(0.5 * var(--line)); font-size: 1em; font-weight: var(--bold); }
+.text h2 + h3 { margin-top: 0; }
+.text strong { font-weight: var(--bold); }
 .text a, .summary a, .more a { color: var(--accent); }
 .text li { position: relative; padding-left: 1.2em; margin-bottom: calc(0.5 * var(--line)); }
 .text li::before { content: ""; position: absolute; left: 0; top: calc(0.5 * var(--line) - 1px); width: 0.6em; height: 2px; background: var(--accent); }
+.text li ul { margin-top: calc(0.5 * var(--line)); }
+.text ol { counter-reset: item; }
+.text ol > li { padding-left: 2em; counter-increment: item; }
+.text ol > li::before { content: counter(item) "."; top: 0; width: auto; height: auto; background: none; color: var(--accent); }
+.text blockquote { max-width: var(--measure); padding-left: 18px; border-left: 2px solid var(--accent); }
 
 /* Pictures, tables and code are as wide as the text.
    Change --wide at the top of this file to make them wider. */
@@ -91,12 +99,13 @@ figcaption { max-width: 26em; margin-top: 10px; font-size: 15px; line-height: 22
 .table, pre { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
 th, td { padding: 8px 0 8px 14px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; white-space: nowrap; }
-th { font-weight: var(--bold); }
+th { font-weight: var(--bold); white-space: normal; }
 th:first-child, td:first-child { padding-left: 0; text-align: left; white-space: normal; }
 
 pre { padding: 18px 18px; background: var(--code); tab-size: 4; }
-code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: break-word; }
+code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: break-word; font-variant-ligatures: none; }
 pre code { font-size: 14px; line-height: 22px; overflow-wrap: normal; }
+pre.wrap { white-space: pre-wrap; }
 
 .back { margin-top: calc(2 * var(--line)); }
 .note { max-width: 24em; margin-top: var(--line); font-size: 14px; color: var(--soft); }

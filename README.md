@@ -8,12 +8,12 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 
 ## Add an article
 
-1. Copy `articles/template.html` and give the copy a short name, like `articles/my-article.html`.
+1. Copy `_template/article.html` to `articles/` and give the copy a short name, like `articles/my-article.html`.
 2. Change the title, the date and the text in the copy.
 3. In `index.html`, copy one `<article class="post">` block to the top of the list. Change its link, title, date and summary.
 4. Run `python3 read-time.py`. It writes the read time on each article and in the list.
 
-The read time is 238 words per minute, rounded up to a full minute. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
+The read time is 238 words per minute, in full minutes. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
 
 ## Add a project
 
@@ -28,3 +28,7 @@ The read time is 238 words per minute, rounded up to a full minute. Code, tables
 - Your logo is `assets/img/logo.jpg`. If your logo has a different name, change that name in each HTML file.
 - `assets/js/lines.js` keeps each line of text to 10 words or fewer.
 - The sidebar and the top links are in each HTML file. If you change them, change every file.
+
+## What is not on the website
+
+GitHub Pages publishes this repo at the address in `CNAME`. It does not publish the `_template` folder, and `_config.yml` keeps this file and `read-time.py` off the website.

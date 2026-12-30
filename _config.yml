@@ -1,0 +1,4 @@
+# Files that GitHub Pages does not publish
+exclude:
+  - README.md
+  - read-time.py
