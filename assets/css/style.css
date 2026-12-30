@@ -130,7 +130,7 @@ pre.wrap { white-space: pre-wrap; }
 .small h2 { font-size: 17px; }
 .small .summary { margin-top: 0; font-size: 15px; }
 
-/* ---------- Computer: 8 columns, and rows of 6 text lines ---------- */
+/* ---------- Computer: 8 columns, and list rows of 4 text lines ---------- */
 @media (min-width: 900px) {
   .page {
     display: grid;
@@ -155,7 +155,7 @@ pre.wrap { white-space: pre-wrap; }
   .date { grid-column: 1; white-space: nowrap; }
   .job .date { white-space: normal; }
   .post > div, .job > div { grid-column: 2 / 7; }
-  .post > div { min-height: calc(6 * var(--line)); }
+  .post > div { min-height: calc(4 * var(--line)); }
   .job { margin-bottom: calc(2 * var(--line)); }
 
   .head { position: relative; margin-bottom: calc(2 * var(--line)); }
