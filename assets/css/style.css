@@ -187,7 +187,8 @@ pre.wrap { white-space: pre-wrap; }
 
 /* ---------- Phone and small screens ---------- */
 @media (max-width: 899px) {
-  .page { padding: 24px 24px 56px; }
+  /* One column in the middle of the window. It is as wide as the text, plus 24px on each side. */
+  .page { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 24px 24px 56px; }
   .side { position: relative; min-height: 72px; padding-left: 88px; margin-bottom: 24px; }
   .logo { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
   .name { margin: 0; font-size: 22px; line-height: 32px; }
