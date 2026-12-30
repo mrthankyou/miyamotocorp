@@ -76,10 +76,11 @@ h1, h2 { font-weight: var(--bold); text-wrap: balance; }
    --measure is the width of a text line. It gives 7 to 10 words on most lines.
    lines.js then makes sure that no line has more than 10 words. */
 .text p, .text li, .summary { max-width: var(--measure); }
-.text > * { margin-bottom: var(--line); }
-.text h2 { margin-top: calc(2 * var(--line)); margin-bottom: calc(0.5 * var(--line)); }
+.text .sec > div > * { margin-bottom: var(--line); }
+.text .sec > div > h3 { margin-bottom: calc(0.5 * var(--line)); }
+.text .sec > div > :last-child { margin-bottom: 0; }
 .text h3 { margin-top: calc(1.5 * var(--line)); margin-bottom: calc(0.5 * var(--line)); font-size: 1em; font-weight: var(--bold); }
-.text h2 + h3 { margin-top: 0; }
+.text h3:first-child { margin-top: 0; }
 .text strong { font-weight: var(--bold); }
 .text a, .summary a, .more a { color: var(--accent); }
 .text li { position: relative; padding-left: 1.2em; margin-bottom: calc(0.5 * var(--line)); }
@@ -104,7 +105,7 @@ th:first-child, td:first-child { padding-left: 0; text-align: left; white-space:
 
 pre { padding: 18px 18px; background: var(--code); tab-size: 4; }
 code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: break-word; font-variant-ligatures: none; }
-pre code { font-size: 13px; line-height: 21px; overflow-wrap: normal; }
+pre code { font-size: 12px; line-height: 20px; overflow-wrap: normal; }
 pre.wrap { white-space: pre-wrap; }
 /* When the window is too narrow for a line of code, the line wraps with an indent.
    lines.js makes one .ln for each line. */
@@ -126,10 +127,10 @@ pre.wrap { white-space: pre-wrap; }
 .job .summary { margin-top: 14px; }
 .more { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; }
 
-/* Projects page: the section name is on the left, the projects are on the right */
+/* Projects and articles: the section title is on the left, the text is on the right */
 .sec h2 { font-size: clamp(13px, 1.45vw, 17px); line-height: var(--line); }
-.sec h3 { font-size: 22px; line-height: var(--line); font-weight: var(--bold); text-wrap: balance; }
-.sec h3 a { color: var(--accent); }
+.item h3 { font-size: 22px; line-height: var(--line); font-weight: var(--bold); text-wrap: balance; }
+.item h3 a { color: var(--accent); }
 .item .summary { margin-top: 14px; }
 .item + .item { margin-top: calc(2 * var(--line)); }
 
@@ -161,14 +162,19 @@ pre.wrap { white-space: pre-wrap; }
   .post > div { min-height: calc(4 * var(--line)); }
   .job { margin-bottom: calc(2 * var(--line)); }
   .sec { margin-bottom: calc(3 * var(--line)); }
+  /* In an article, the title stays in view while its section scrolls */
+  .text .sec { scroll-margin-top: 56px; }
+  .text .sec h2 { position: sticky; top: 56px; align-self: start; }
 
   .head { position: relative; margin-bottom: calc(2 * var(--line)); }
   .head .date { position: absolute; left: 0; top: 7px; }
-  .head h1, .head .facts, .text, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
-  /* Code uses all 6 columns, so it starts one column before the text */
-  .text > pre:not(.wrap) { margin-left: calc((100% + var(--gap)) / -5); }
+  .head h1, .head .facts, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
+  /* Code is wider than the text: it goes almost to the right side of the window */
+  .text .sec > div > pre:not(.wrap) { margin-right: -72px; }
 }
-@media (min-width: 1340px) { pre code { font-size: 14px; line-height: 22px; } }
+/* Larger code where a line of 98 characters still fits */
+@media (min-width: 1360px) { pre code { font-size: 13px; line-height: 21px; } }
+@media (min-width: 1456px) { pre code { font-size: 14px; line-height: 22px; } }
 
 /* ---------- Phone and small screens ---------- */
 @media (max-width: 899px) {
@@ -185,10 +191,11 @@ pre.wrap { white-space: pre-wrap; }
   .post, .job { margin-bottom: 44px; }
   .sec { margin-bottom: 56px; }
   .sec h2 { font-size: 17px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .text .sec { scroll-margin-top: 24px; }
+  .text .sec h2 { font-size: 22px; padding: 0; border: 0; }
   .head { margin-bottom: 28px; }
   .head h1 { font-size: 30px; line-height: 38px; }
   pre { padding: 14px; }
-  pre code { font-size: 12px; line-height: 20px; }
   table { font-size: 14px; }
   th, td { padding-left: 10px; }
 }

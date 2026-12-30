@@ -9,7 +9,7 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 ## Add an article
 
 1. Copy `_template/article.html` to `articles/` and give the copy a short name, like `articles/my-article.html`.
-2. Change the title, the date and the text in the copy.
+2. Change the title, the date and the text in the copy. Each `<section class="sec">` holds one title and its text: the title shows on the left. Copy a section to add one. A smaller heading (`<h3>`) stays in the text.
 3. In `index.html`, copy one `<article class="post">` block to the top of the list. Change its link, title, date and topic. The list has no description, only the title.
 4. Run `python3 read-time.py`. It writes the read time on each article and in the list.
 
