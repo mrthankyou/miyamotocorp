@@ -113,6 +113,13 @@ pre code { font-size: 14px; line-height: 22px; overflow-wrap: normal; }
 .role { font-weight: var(--bold); }
 .job .summary { margin-top: 14px; }
 .more { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; }
+.more + .more { margin-top: 0; }
+.more span { color: var(--soft); }
+.more b { font-weight: inherit; white-space: nowrap; }
+/* A small project: an indented note */
+.small > div { margin-left: 24px; padding-left: 18px; border-left: 2px solid var(--accent); }
+.small h2 { font-size: 17px; }
+.small .summary { margin-top: 0; font-size: 15px; }
 
 /* ---------- Computer: 8 columns, and rows of 6 text lines ---------- */
 @media (min-width: 900px) {

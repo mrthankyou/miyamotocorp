@@ -14,9 +14,10 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 
 ## Add a project
 
-1. In `projects.html`, change one `<section class="job">` block: the year, the name, the short line and the text.
-2. Put the link to the project on its name. Put your links on **Code** and **Article**, or delete the ones that you do not need.
-3. Copy the block for each new project, and keep the newest project first. Delete the sample blocks and the line "These projects are samples."
+1. In `projects.html`, copy one `<section class="job">` block and keep the newest project first.
+2. Change the year, the name, the short line, the text and the links.
+3. For a small project, use `<section class="job small">`. It shows as an indented note.
+4. When an article about a project is out, replace its `<span>` line with a link to the article.
 
 ## Change the look
 
