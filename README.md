@@ -1,6 +1,6 @@
 # Blog
 
-Plain HTML and CSS. There is no framework and no build step.
+Plain HTML and CSS. There is no framework and no build step. The read times come from one small script that you run after you change an article.
 
 ## Look at it on your computer
 
@@ -11,6 +11,9 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 1. Copy `articles/template.html` and give the copy a short name, like `articles/my-article.html`.
 2. Change the title, the date and the text in the copy.
 3. In `index.html`, copy one `<article class="post">` block to the top of the list. Change its link, title, date and summary.
+4. Run `python3 read-time.py`. It writes the read time on each article and in the list.
+
+The read time is 238 words per minute, rounded up to a full minute. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
 
 ## Add a project
 
