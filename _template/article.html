@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Template for a new article, thankyou</title>
   <meta name="description" content="Template for a new article.">
-  <link rel="stylesheet" href="../assets/css/style.css?v=3">
-  <script src="../assets/js/lines.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <script src="../assets/js/code.js?v=4" defer></script>
+  <script src="../assets/js/lines.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -85,9 +86,11 @@
 <section class="sec">
 <h2>Code</h2>
 <div>
-<pre><code>fn main(a: u32, b: u32) -> u32 {
+<pre><code class="language-rust">// Set the language in the class of the code tag.
+fn main(a: u32, b: u32) -&gt; u32 {
     return a + b;
 }</code></pre>
+<p>The class <code>language-rust</code> gives the colors. The README lists the other languages. With no class, the block has no colors.</p>
 <p>In code, write &amp;lt; for the &lt; sign and &amp;amp; for the &amp; sign.</p>
 </div>
 </section>

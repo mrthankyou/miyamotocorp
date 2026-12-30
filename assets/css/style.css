@@ -28,6 +28,10 @@
   --accent: #0000fe;  /* second color, the blue of the logo */
   --rule: #d9dbe0;  /* thin lines */
   --code: #f3f4f6;  /* behind code */
+  --code-word: #0000fe;  /* keywords in code */
+  --code-type: #00695c;  /* type names in code */
+  --code-text: #a33a00;  /* strings and numbers in code */
+  --code-note: #5b606b;  /* comments in code */
   --font: "Inter", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --bold: 600;
@@ -108,8 +112,13 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: break-word; f
 pre code { font-size: 12px; line-height: 20px; overflow-wrap: normal; }
 pre.wrap { white-space: pre-wrap; }
 /* When the window is too narrow for a line of code, the line wraps with an indent.
-   lines.js makes one .ln for each line. */
+   code.js makes one .ln for each line. */
 .ln { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc((var(--in) + 2) * 1ch); text-indent: calc((var(--in) + 2) * -1ch); }
+/* Syntax colors. code.js adds these to each word. */
+.c-word { color: var(--code-word); }
+.c-type { color: var(--code-type); }
+.c-text { color: var(--code-text); }
+.c-note { color: var(--code-note); }
 
 .back { margin-top: calc(2 * var(--line)); }
 .note { max-width: 24em; margin-top: var(--line); font-size: 14px; color: var(--soft); }

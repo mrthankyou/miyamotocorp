@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding 20 Bugs in the Leo Compiler with Random Programs: Lessons from LeoSmith, thankyou</title>
   <meta name="description" content="I picked a compiler (Leo), wrote a code generator for it (LeoSmith), and ran 49,500 random programs against the compiler.">
-  <link rel="stylesheet" href="../assets/css/style.css?v=3">
-  <script src="../assets/js/lines.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <script src="../assets/js/code.js?v=4" defer></script>
+  <script src="../assets/js/lines.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -231,7 +232,7 @@
 <div>
 <p>Once I finished building LeoSmith, I used it to run a fuzz test with 49,500 programs against the compiler. LeoSmith’s programs are valid, so it is a bug if the compiler rejects one or panics. I also passed compiled programs to snarkVM, because it is a bug if snarkVM rejects what the compiler produced.</p>
 <p>This is a shortened version of the core of the test harness, which calls <code>check_one</code> for every seed (<a href="https://github.com/mrthankyou/leosmith/blob/main/leo-smith-check/src/main.rs" target="_blank" rel="noopener">full source</a>):</p>
-<pre><code>enum Outcome {
+<pre><code class="language-rust">enum Outcome {
     Nondeterministic,        // the same seed gave two different programs
     GeneratorPanic(String),  // LeoSmith itself crashed
     CompileRejected(String), // the compiler returned an error
@@ -310,7 +311,7 @@ fn check_one(seed: u64, cfg: &amp;leo_smith::Config, run_cases: bool) -&gt; Outc
 <p>When running this type of fuzz test, you must be aware of silent FNs (false negatives). An FN occurs when a test run reports no bug, yet the compiler still has one. This can happen because LeoSmith never generated a program that triggers it. When a compiler is bug-free, there is no such thing as an FN, because no bug exists. More often than not, though, there is a bug (although there’s no guarantee it’s a high-severity vulnerability).</p>
 <p>So how do you know when to stop testing? You can, of course, create an instrumented copy of the original compiler and then measure the code coverage. But that has limitations as well. Covered code can still have bugs. Regardless, tools like <a href="https://github.com/mrthankyou/gencov" target="_blank" rel="noopener">GenCov</a> (shameless plug) show how much of the compiler a code generator reaches.</p>
 <p>Consider the Solidity compiler bug “<a href="https://www.soliditylang.org/blog/2022/06/15/inline-assembly-memory-side-effects-bug/" target="_blank" rel="noopener">Inline Assembly Memory Side Effects</a>” from the list in the intro (introduced in version 0.8.13 and fixed in version 0.8.15). A specific program shape is required to trigger it. Below is a simplified version of the optimization pass, written in Python. It removes memory writes that are never read. To do this, it checks one block of code at a time:</p>
-<pre><code>def remove_unused_writes(block):
+<pre><code class="language-python">def remove_unused_writes(block):
     kept = []
     for i, op in enumerate(block):
         # read before the next write to the same address?
@@ -319,7 +320,7 @@ fn check_one(seed: u64, cfg: &amp;leo_smith::Config, run_cases: bool) -&gt; Outc
         kept.append(op)
     return kept</code></pre>
 <p>In the Solidity example below, both functions should return <code>0x42</code>:</p>
-<pre><code>contract Example {
+<pre><code class="language-solidity">contract Example {
     function oneBlock() external pure returns (uint256 x) {
         assembly {
             mstore(0, 0x01) // never read, so it is correct to remove it
@@ -382,7 +383,7 @@ fn check_one(seed: u64, cfg: &amp;leo_smith::Config, run_cases: bool) -&gt; Outc
 
 <h3 id="weak-and-strong-checksums">Weak and strong checksums</h3>
 <p>LeoSmith does not generate checksums yet. The plan is to add an optional one, like Csmith’s. A simple version would cast each variable in the main program to a <code>field</code>, a number type in Leo (structs and arrays would be hashed to one), and add the fields together:</p>
-<pre><code>let ck: field = (a as field) + (b as field) + (x as field);
+<pre><code class="language-leo">let ck: field = (a as field) + (b as field) + (x as field);
 return (b, ck);</code></pre>
 <p>The checksum would be optional because it uses every variable, which leaves less dead code for the compiler to remove. Programs without it would still test the dead-code optimizations. To catch wrong values, I would also need a second result to compare against, such as the same program compiled with one optimization left out. Leo 4.5.0 has no option for this, so it needs a modified copy of the compiler.</p>
 <p>This checksum would be weak because it is a sum of fields. Different values can give the same sum, so a compiler bug can change the values and leave the checksum the same. This happens in two cases:</p>
@@ -392,7 +393,7 @@ return (b, ck);</code></pre>
 </ul>
 <p>This is a known limit of checksums that only add values together.</p>
 <p>A strong checksum uses a hash. Leo has <a href="https://docs.leo-lang.org/language/operators/cryptographic_operators" target="_blank" rel="noopener">Poseidon hash functions</a> that return a field and accept a struct, so the variables can be hashed together:</p>
-<pre><code>let ck: field = Poseidon4::hash_to_field(state);</code></pre>
+<pre><code class="language-leo">let ck: field = Poseidon4::hash_to_field(state);</code></pre>
 <p>Here, <code>state</code> is a struct that holds <code>a</code>, <code>b</code> and <code>x</code>. A swap or a cancelled error now changes the checksum, except for a very unlikely collision. The cost is that each program does more work.</p>
 </div>
 </section>

@@ -15,6 +15,12 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 
 The read time is 238 words per minute, in full minutes. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
 
+## Code blocks
+
+Write the language in the class, and the block gets its colors: `<pre><code class="language-rust">`. The languages are `rust`, `leo`, `python`, `vyper`, `solidity`, `yul`, `c`, `cpp`, `go`, `js`, `ts`, `llvm`, `bash`, `docker`, `yaml` and `json`. For program output or plain text, use no class. For long plain text, use `<pre class="wrap"><code>`.
+
+The colors are the `--code-...` lines at the top of `assets/css/style.css`. The keyword lists are in `assets/js/code.js`.
+
 ## Add a project
 
 `projects.html` has three sections: Projects (tools that you created), Contributions and Articles.
@@ -31,7 +37,7 @@ A link opens in a new tab when it has `target="_blank" rel="noopener"`. The temp
 
 - Colors, text size and line width are at the top of `assets/css/style.css`.
 - Your logo is `assets/img/logo.jpg`. If your logo has a different name, change that name in each HTML file.
-- `assets/js/lines.js` keeps each line of text to 10 words or fewer. It also wraps long lines of code on small screens.
+- `assets/js/lines.js` keeps each line of text to 10 words or fewer. `assets/js/code.js` colors the code and wraps long lines of code on small screens.
 - Code blocks are wider than the text, so that long lines fit. Pictures and tables are as wide as the text.
 - The sidebar and the top links are in each HTML file. If you change them, change every file.
 - Browsers keep the old look for about 10 minutes. To show a change at once, raise the number after `?v=` in each HTML file.
