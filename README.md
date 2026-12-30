@@ -23,6 +23,10 @@ The read time is 238 words per minute, in full minutes. Code, tables and lists c
 2. Change the name, your role, the year, the text and the links.
 3. When an article about a project is out, add a link to it beside "Code".
 
+## Links
+
+A link opens in a new tab when it has `target="_blank" rel="noopener"`. The template and the project blocks have this already. If you type a new link, add it: `<a href="https://example.com" target="_blank" rel="noopener">text</a>`. The top menu, the logo, your name, "All articles", jumps in a page and the email link open in the same tab.
+
 ## Change the look
 
 - Colors, text size and line width are at the top of `assets/css/style.css`.

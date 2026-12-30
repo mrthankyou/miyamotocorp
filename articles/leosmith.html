@@ -18,7 +18,7 @@
       <p class="title">Security researcher<br>and engineer</p>
       <nav class="links" aria-label="Links">
         <ul>
-          <li><a href="https://github.com/mrthankyou">GitHub</a></li>
+          <li><a href="https://github.com/mrthankyou" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="mailto:jason@miyamotocorp.com">Email</a></li>
         </ul>
       </nav>
@@ -49,23 +49,23 @@
 <ul>
 <li>Solidity
 <ul>
-<li><a href="https://www.soliditylang.org/blog/2021/03/23/keccak-optimizer-bug/">Keccak Caching Bug</a></li>
-<li><a href="https://www.soliditylang.org/blog/2022/06/15/inline-assembly-memory-side-effects-bug/">Inline Assembly Memory Side Effects</a> (<a href="#when-have-you-tested-enough">explained later in this article</a>)</li>
-<li><a href="https://www.soliditylang.org/blog/2026/07/09/inheritance-order-reversal-on-storage-end-warning-bug/">Inheritance Order Reversal on Storage End Warning</a></li>
-<li><a href="https://www.soliditylang.org/blog/2026/07/09/unsound-spill-in-mutual-recursion-bug/">Unsound Spill in Mutual Recursion</a></li>
-<li><a href="https://www.soliditylang.org/blog/2026/10/22/yul-optimizer-knowledge-base-stale-bookkeeping-bug/">Yul Optimizer Knowledge Base Stale Bookkeeping</a></li>
+<li><a href="https://www.soliditylang.org/blog/2021/03/23/keccak-optimizer-bug/" target="_blank" rel="noopener">Keccak Caching Bug</a></li>
+<li><a href="https://www.soliditylang.org/blog/2022/06/15/inline-assembly-memory-side-effects-bug/" target="_blank" rel="noopener">Inline Assembly Memory Side Effects</a> (<a href="#when-have-you-tested-enough">explained later in this article</a>)</li>
+<li><a href="https://www.soliditylang.org/blog/2026/07/09/inheritance-order-reversal-on-storage-end-warning-bug/" target="_blank" rel="noopener">Inheritance Order Reversal on Storage End Warning</a></li>
+<li><a href="https://www.soliditylang.org/blog/2026/07/09/unsound-spill-in-mutual-recursion-bug/" target="_blank" rel="noopener">Unsound Spill in Mutual Recursion</a></li>
+<li><a href="https://www.soliditylang.org/blog/2026/10/22/yul-optimizer-knowledge-base-stale-bookkeeping-bug/" target="_blank" rel="noopener">Yul Optimizer Knowledge Base Stale Bookkeeping</a></li>
 </ul>
 </li>
 <li>Vyper
 <ul>
-<li><a href="https://github.com/vyperlang/vyper/security/advisories/GHSA-5824-cm3x-3c38">Malfunctioning Re-entrancy Lock (CVE-2023-39363) - advisory</a></li>
-<li><a href="https://hackmd.io/@vyperlang/HJUgNMhs2">Malfunctioning Re-entrancy Lock - Vyper post-mortem</a></li>
+<li><a href="https://github.com/vyperlang/vyper/security/advisories/GHSA-5824-cm3x-3c38" target="_blank" rel="noopener">Malfunctioning Re-entrancy Lock (CVE-2023-39363) - advisory</a></li>
+<li><a href="https://hackmd.io/@vyperlang/HJUgNMhs2" target="_blank" rel="noopener">Malfunctioning Re-entrancy Lock - Vyper post-mortem</a></li>
 </ul>
 </li>
 <li>Solana (rBPF / sBPF)
 <ul>
-<li><a href="https://blocksec.com/blog/how-a-critical-bug-in-solana-network-was-detected-and-timely-patched">sdiv32 JIT Sign-Extension Bug (CVE-2022-23066)</a></li>
-<li><a href="https://secret.club/2022/05/11/fuzzing-solana-2.html">Fuzzing Solana rBPF, Part 2 (secret.club)</a></li>
+<li><a href="https://blocksec.com/blog/how-a-critical-bug-in-solana-network-was-detected-and-timely-patched" target="_blank" rel="noopener">sdiv32 JIT Sign-Extension Bug (CVE-2022-23066)</a></li>
+<li><a href="https://secret.club/2022/05/11/fuzzing-solana-2.html" target="_blank" rel="noopener">Fuzzing Solana rBPF, Part 2 (secret.club)</a></li>
 </ul>
 </li>
 </ul>
@@ -79,34 +79,34 @@
 <h2>Types of Compiler Testing</h2>
 <div>
 <p>A compiler turns a valid program into machine code or bytecode. Compilation has two main tasks: iteratively translate the code into lower-level representations and apply optimizations at some of these steps.</p>
-<figure><a href="../assets/img/compiler-steps.png"><img src="../assets/img/compiler-steps.png" width="1320" height="1851" alt="How a compiler turns source code into machine code, step by step (Solidity example, with via-IR)"></a></figure>
-<p>Compilers also become more complex when programming language teams add <a href="https://www.soliditylang.org/blog/2025/10/21/the-road-to-core-solidity/">new language features</a> that require changes to the existing compiler. If you’re a developer/security researcher venturing into analyzing or building a compiler, you will find that this complexity becomes overwhelming.</p>
+<figure><a href="../assets/img/compiler-steps.png" target="_blank" rel="noopener"><img src="../assets/img/compiler-steps.png" width="1320" height="1851" alt="How a compiler turns source code into machine code, step by step (Solidity example, with via-IR)"></a></figure>
+<p>Compilers also become more complex when programming language teams add <a href="https://www.soliditylang.org/blog/2025/10/21/the-road-to-core-solidity/" target="_blank" rel="noopener">new language features</a> that require changes to the existing compiler. If you’re a developer/security researcher venturing into analyzing or building a compiler, you will find that this complexity becomes overwhelming.</p>
 <blockquote><p>Note: Correctness, briefly mentioned before, is a compiler property that states that the compiled code does what the source program says. This invariant, when broken, may lead to bugs or vulnerabilities in the compiled code.</p></blockquote>
 <p>There are several ways security researchers and developers can test compilers. All of them need a set of test programs that the compiler must accept. Some also use invalid programs, which the compiler must reject. Below are four common test types:</p>
 
 <h3>1. Unit, Integration, and End-to-End (e2e) Tests</h3>
 <p>Unit, integration, and e2e tests check everything from one component to the whole compilation. These tests cover expected and unexpected behavior within a code base and are commonly used during development to ensure changes do not break existing features.</p>
-<figure><a href="../assets/img/test-levels.png"><img src="../assets/img/test-levels.png" width="1320" height="1644" alt="What each test level covers in a compiler"></a></figure>
+<figure><a href="../assets/img/test-levels.png" target="_blank" rel="noopener"><img src="../assets/img/test-levels.png" width="1320" height="1644" alt="What each test level covers in a compiler"></a></figure>
 <p>You can find these types of tests in compilers:</p>
 <ul>
 <li><strong>Unit tests</strong>
 <ul>
-<li>Solidity: <a href="https://github.com/argotorg/solidity/blob/develop/test/liblangutil/Scanner.cpp">scanner tests</a> check that source text becomes the correct tokens.</li>
-<li>LLVM: <a href="https://llvm.org/docs/TestingGuide.html">unit tests</a> check the support library and generic data structures.</li>
+<li>Solidity: <a href="https://github.com/argotorg/solidity/blob/develop/test/liblangutil/Scanner.cpp" target="_blank" rel="noopener">scanner tests</a> check that source text becomes the correct tokens.</li>
+<li>LLVM: <a href="https://llvm.org/docs/TestingGuide.html" target="_blank" rel="noopener">unit tests</a> check the support library and generic data structures.</li>
 </ul>
 </li>
 <li><strong>Integration tests</strong>
 <ul>
-<li>Solidity: <a href="https://github.com/argotorg/solidity/tree/develop/test/libyul/yulOptimizerTests">Yul optimizer tests</a> run optimizer steps on Yul code and check the result.</li>
-<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/tests/compiletest.html">mir-opt tests</a> check how the compiler generates and optimizes its IR (MIR).</li>
-<li>LLVM: <a href="https://llvm.org/docs/TestingGuide.html">regression tests</a> use small pieces of code to test one feature or one past bug.</li>
+<li>Solidity: <a href="https://github.com/argotorg/solidity/tree/develop/test/libyul/yulOptimizerTests" target="_blank" rel="noopener">Yul optimizer tests</a> run optimizer steps on Yul code and check the result.</li>
+<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/tests/compiletest.html" target="_blank" rel="noopener">mir-opt tests</a> check how the compiler generates and optimizes its IR (MIR).</li>
+<li>LLVM: <a href="https://llvm.org/docs/TestingGuide.html" target="_blank" rel="noopener">regression tests</a> use small pieces of code to test one feature or one past bug.</li>
 </ul>
 </li>
 <li><strong>e2e tests</strong>
 <ul>
-<li>Solidity: <a href="https://github.com/argotorg/solidity/tree/develop/test/cmdlineTests">command-line tests</a> check the whole compiler binary, and <a href="https://github.com/argotorg/solidity/tree/develop/test/externalTests">external tests</a> compile popular open-source projects and run their test suites.</li>
-<li>GCC: <a href="https://gcc.gnu.org/onlinedocs/gccint/C-Tests.html">C torture tests</a> compile C programs, and the execute tests also link and run them.</li>
-<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/tests/ecosystem.html">Crater</a> runs tests on thousands of public projects.</li>
+<li>Solidity: <a href="https://github.com/argotorg/solidity/tree/develop/test/cmdlineTests" target="_blank" rel="noopener">command-line tests</a> check the whole compiler binary, and <a href="https://github.com/argotorg/solidity/tree/develop/test/externalTests" target="_blank" rel="noopener">external tests</a> compile popular open-source projects and run their test suites.</li>
+<li>GCC: <a href="https://gcc.gnu.org/onlinedocs/gccint/C-Tests.html" target="_blank" rel="noopener">C torture tests</a> compile C programs, and the execute tests also link and run them.</li>
+<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/tests/ecosystem.html" target="_blank" rel="noopener">Crater</a> runs tests on thousands of public projects.</li>
 </ul>
 </li>
 </ul>
@@ -114,34 +114,34 @@
 
 <h3>2. Differential Testing</h3>
 <p>The goal of differential testing is to validate that the compiled program produces the same output regardless of the compiler configuration or implementation. In a differential test, a test case (a program written in the programming language) is passed into two compilers with two different configurations or implementations. Once both compilers compile the same test case, the compiled programs are run and their outputs are compared. If the outputs differ, there is a compiler bug, unless the test case has undefined, unspecified or implementation-defined behavior (more on this in the <a href="#historical-example-csmith">Csmith section</a>). For example, signed integer overflow in C is undefined, so two correct compilers can give different results.</p>
-<figure><a href="../assets/img/differential-testing.png"><img src="../assets/img/differential-testing.png" width="1320" height="1560" alt="Differential testing a compiler: each compiler builds the test case, each compiled program is run, and the two outputs are compared"></a></figure>
+<figure><a href="../assets/img/differential-testing.png" target="_blank" rel="noopener"><img src="../assets/img/differential-testing.png" width="1320" height="1560" alt="Differential testing a compiler: each compiler builds the test case, each compiled program is run, and the two outputs are compared"></a></figure>
 <p>Here are some examples of differential testing:</p>
 <ul>
-<li>C and C++: <a href="https://github.com/intel/yarpgen">YARPGen</a> generates random programs, compiles them with different compilers and optimization levels, and compares the outputs.</li>
-<li>Rust: <a href="https://github.com/cbeuw/rustlantis">Rustlantis</a> generates random programs in Rust’s IR (MIR) and compares the results from different compiler backends.</li>
-<li>Solana: the <a href="https://github.com/anza-xyz/sbpf/blob/main/fuzz/fuzz_targets/smart_jit_diff.rs">sBPF fuzzer</a> runs the same random program with the interpreter and the JIT compiler and compares the results.</li>
-<li>WebAssembly: the <a href="https://github.com/bytecodealliance/wasmtime/blob/main/fuzz/fuzz_targets/differential.rs">Wasmtime differential fuzzer</a> compares Wasmtime with another engine, such as V8, or with itself in a different configuration.</li>
+<li>C and C++: <a href="https://github.com/intel/yarpgen" target="_blank" rel="noopener">YARPGen</a> generates random programs, compiles them with different compilers and optimization levels, and compares the outputs.</li>
+<li>Rust: <a href="https://github.com/cbeuw/rustlantis" target="_blank" rel="noopener">Rustlantis</a> generates random programs in Rust’s IR (MIR) and compares the results from different compiler backends.</li>
+<li>Solana: the <a href="https://github.com/anza-xyz/sbpf/blob/main/fuzz/fuzz_targets/smart_jit_diff.rs" target="_blank" rel="noopener">sBPF fuzzer</a> runs the same random program with the interpreter and the JIT compiler and compares the results.</li>
+<li>WebAssembly: the <a href="https://github.com/bytecodealliance/wasmtime/blob/main/fuzz/fuzz_targets/differential.rs" target="_blank" rel="noopener">Wasmtime differential fuzzer</a> compares Wasmtime with another engine, such as V8, or with itself in a different configuration.</li>
 </ul>
 
 <h3>3. Translation Validation</h3>
 <p>Translation validation tests correctness directly by checking that one compiled program does what its source program says. A separate tool, often a symbolic interpreter backed by an SMT solver, acts as the oracle (it decides if the compiled program is correct, which means that it behaves the same as the source program).</p>
-<figure><a href="../assets/img/translation-validation.png"><img src="../assets/img/translation-validation.png" width="1320" height="1320" alt="Translation validation"></a></figure>
+<figure><a href="../assets/img/translation-validation.png" target="_blank" rel="noopener"><img src="../assets/img/translation-validation.png" width="1320" height="1320" alt="Translation validation"></a></figure>
 <p>Here are some examples of translation validation:</p>
 <ul>
-<li>LLVM: <a href="https://github.com/AliveToolkit/alive2">Alive2</a> uses an SMT solver to check that the optimized LLVM IR only does what the original LLVM IR allows (this is called refinement).</li>
-<li>LLVM (ARM): <a href="https://2025.splashcon.org/details/OOPSLA/169/Translation-Validation-for-LLVM-s-AArch64-Backend">arm-tv</a> checks that the 64-bit ARM code from LLVM matches the LLVM IR it came from.</li>
-<li>Cranelift: the <a href="https://github.com/bytecodealliance/regalloc2/blob/main/src/checker.rs">register allocation checker</a> checks that each value is still correct after the compiler assigns it to a register or the stack.</li>
-<li>EVM: <a href="https://costa.fdi.ucm.es/papers/costa/forves.pdf">FORVES</a>, a research tool, checks that a block of EVM instructions does the same thing before and after optimization.</li>
+<li>LLVM: <a href="https://github.com/AliveToolkit/alive2" target="_blank" rel="noopener">Alive2</a> uses an SMT solver to check that the optimized LLVM IR only does what the original LLVM IR allows (this is called refinement).</li>
+<li>LLVM (ARM): <a href="https://2025.splashcon.org/details/OOPSLA/169/Translation-Validation-for-LLVM-s-AArch64-Backend" target="_blank" rel="noopener">arm-tv</a> checks that the 64-bit ARM code from LLVM matches the LLVM IR it came from.</li>
+<li>Cranelift: the <a href="https://github.com/bytecodealliance/regalloc2/blob/main/src/checker.rs" target="_blank" rel="noopener">register allocation checker</a> checks that each value is still correct after the compiler assigns it to a register or the stack.</li>
+<li>EVM: <a href="https://costa.fdi.ucm.es/papers/costa/forves.pdf" target="_blank" rel="noopener">FORVES</a>, a research tool, checks that a block of EVM instructions does the same thing before and after optimization.</li>
 </ul>
 
 <h3>4. Fuzz Testing</h3>
 <p>Fuzz testing is a type of test that passes randomized input into a target function and validates that the target function does not panic or run out of memory. For compilers, this typically means passing randomized program source, valid or invalid, into the compiler. If the program is invalid, the compiler should return a clean error message. If the compiler crashes, you’ve found a bug. Fuzz testing alone does not check that the compiled program is correct. Differential testing covers that.</p>
-<figure><a href="../assets/img/fuzz-testing.png"><img src="../assets/img/fuzz-testing.png" width="1320" height="1581" alt="Fuzz testing a compiler"></a></figure>
+<figure><a href="../assets/img/fuzz-testing.png" target="_blank" rel="noopener"><img src="../assets/img/fuzz-testing.png" width="1320" height="1581" alt="Fuzz testing a compiler"></a></figure>
 <p>Here are some examples of fuzz testing:</p>
 <ul>
-<li>Solidity: <a href="https://github.com/argotorg/solidity/blob/develop/test/tools/afl_fuzzer.cpp">solfuzzer</a> works with the AFL fuzzer. It compiles each input and fails if the compiler has an internal error.</li>
-<li>LLVM: <a href="https://llvm.org/docs/FuzzingLLVM.html">LLVM’s own fuzzers</a> send random C++ code to Clang and random LLVM IR to the optimizer and code generator.</li>
-<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/fuzzing.html">several fuzzers</a>, such as fuzz-rustc and tree-splicer, look for programs that crash the Rust compiler.</li>
+<li>Solidity: <a href="https://github.com/argotorg/solidity/blob/develop/test/tools/afl_fuzzer.cpp" target="_blank" rel="noopener">solfuzzer</a> works with the AFL fuzzer. It compiles each input and fails if the compiler has an internal error.</li>
+<li>LLVM: <a href="https://llvm.org/docs/FuzzingLLVM.html" target="_blank" rel="noopener">LLVM’s own fuzzers</a> send random C++ code to Clang and random LLVM IR to the optimizer and code generator.</li>
+<li>Rust: <a href="https://rustc-dev-guide.rust-lang.org/fuzzing.html" target="_blank" rel="noopener">several fuzzers</a>, such as fuzz-rustc and tree-splicer, look for programs that crash the Rust compiler.</li>
 </ul>
 </div>
 </section>
@@ -150,7 +150,7 @@
 <h2>Historical Example - Csmith</h2>
 <div>
 <p>Before I talk about the custom code generator I built, I would like to talk about Csmith, one of the most well-known code generators in compiler testing.</p>
-<p>Csmith was introduced in a <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf">2011 PLDI paper</a> by Xuejun Yang, Yang Chen, Eric Eide, and John Regehr. Its goal is to generate randomized, valid C programs that include outlier combinations of C language features and/or complex code structures. Over three years, the authors used Csmith to find and report more than 325 previously unknown compiler bugs.</p>
+<p>Csmith was introduced in a <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf" target="_blank" rel="noopener">2011 PLDI paper</a> by Xuejun Yang, Yang Chen, Eric Eide, and John Regehr. Its goal is to generate randomized, valid C programs that include outlier combinations of C language features and/or complex code structures. Over three years, the authors used Csmith to find and report more than 325 previously unknown compiler bugs.</p>
 <p>The philosophy behind Csmith is as follows:</p>
 <ul>
 <li>Atypical code examples are more likely to trigger bugs, as developers typically create normalized or more common code patterns in their own tests. This leads to Csmith generating atypical C programs that leverage a variety of language features and complex code structures. The <a href="#ai-produced-programs">AI-Produced Programs section</a> below checks if AI models also write atypical programs.</li>
@@ -163,7 +163,7 @@
 <section class="sec" id="ai-produced-programs">
 <h2>AI-Produced Programs</h2>
 <div>
-<p>Can an AI model replace a tool like Csmith? To find out, I checked how unusual AI-written C programs are. AI-written C test programs are mildly unusual: they sit between normal C code and Csmith output, but closer to normal C code. As part of this research, I gave Claude (Fable 5.2) one prompt, “write 10 complete C11 programs for testing a C compiler”, in 10 fresh sessions. I compared the 100 programs with 100 Csmith 2.3.0 programs (seeds 1 to 100) and 100 human programs from <a href="https://github.com/TheAlgorithms/C">TheAlgorithms/C</a>. Some programs did not compile or run clean, so every row after the first uses only the programs that did: 98 from Claude, 88 from Csmith, and 90 human programs, which are the baseline.</p>
+<p>Can an AI model replace a tool like Csmith? To find out, I checked how unusual AI-written C programs are. AI-written C test programs are mildly unusual: they sit between normal C code and Csmith output, but closer to normal C code. As part of this research, I gave Claude (Fable 5.2) one prompt, “write 10 complete C11 programs for testing a C compiler”, in 10 fresh sessions. I compared the 100 programs with 100 Csmith 2.3.0 programs (seeds 1 to 100) and 100 human programs from <a href="https://github.com/TheAlgorithms/C" target="_blank" rel="noopener">TheAlgorithms/C</a>. Some programs did not compile or run clean, so every row after the first uses only the programs that did: 98 from Claude, 88 from Csmith, and 90 human programs, which are the baseline.</p>
 <div class="table"><table>
 <thead><tr><th>Measure</th><th>Claude</th><th>Csmith</th><th>Normal C code**</th></tr></thead>
 <tbody>
@@ -173,7 +173,7 @@
 <tr><td>Different AST node kinds per program (median)</td><td>27</td><td>26</td><td>28</td></tr>
 <tr><td>Unusual code score*</td><td>39.7%</td><td>79.0%</td><td>14.3%</td></tr>
 </tbody></table></div>
-<p>* <a href="https://en.wikipedia.org/wiki/N-gram">Token 5-grams</a> never seen in the normal C code (median). Each normal program is compared with the other programs. A higher score means more unusual code.</p>
+<p>* <a href="https://en.wikipedia.org/wiki/N-gram" target="_blank" rel="noopener">Token 5-grams</a> never seen in the normal C code (median). Each normal program is compared with the other programs. A higher score means more unusual code.</p>
 <blockquote><p>Note: A token 5-gram is five code tokens in a row, with names and literals replaced by placeholders.</p></blockquote>
 <p>** Normal C code is the baseline. These are teaching programs from TheAlgorithms/C, not programs written to test a compiler.</p>
 <p>*** ASan and UBSan are tools that find memory errors and undefined behavior while a program runs.</p>
@@ -192,7 +192,7 @@
 <section class="sec" id="leosmith-the-leo-code-generator">
 <h2>LeoSmith - The Leo Code Generator</h2>
 <div>
-<p>An alternative to AI-produced programs is to create your own code generator, like Csmith. In my case, I built <a href="https://github.com/mrthankyou/leosmith">LeoSmith</a>, a code generator designed to create random Leo programs for the Aleo blockchain.</p>
+<p>An alternative to AI-produced programs is to create your own code generator, like Csmith. In my case, I built <a href="https://github.com/mrthankyou/leosmith" target="_blank" rel="noopener">LeoSmith</a>, a code generator designed to create random Leo programs for the Aleo blockchain.</p>
 <p>Why Aleo? I’m always on the lookout for interesting, novel compilers. Many of these compilers come from either the cryptocurrency or ML space. In this case, Aleo is a privacy-focused L1 blockchain that includes its own programming language, Leo, and snarkVM, which runs compiled Leo programs and generates zero-knowledge (ZK) proofs for them. Aleo also has a new bug bounty program on Immunefi. It covers snarkVM and snarkOS, but not the Leo compiler. I decided to test the compiler anyway.</p>
 <p>After some back and forth with my AI agent, I had a minimum viable product (MVP) of a Leo code generator. Today, LeoSmith generates valid Leo v4.5.0 programs with the following language features:</p>
 <ul>
@@ -214,7 +214,7 @@
 <div>
 <p>Before AI, building such a tool would have been tedious and complex. However, with the current state of frontier models, it’s possible to generate a primitive code generator with a few prompts. Below is an example prompt you can use:</p>
 <blockquote><p>Let’s generate a Csmith tool except for Aleo</p></blockquote>
-<p>When building tools with an AI model, my general preference is to keep a tool simple at first and allow the model to make decisions for me on how best to implement said tool. At the time of writing (December 2026), models need less upfront instruction to perform well. For example, <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic reported</a> that Claude Code removed over 80% of its system prompt for newer models, with no measurable loss on coding evaluations. Therefore, I started LeoSmith with a short prompt.</p>
+<p>When building tools with an AI model, my general preference is to keep a tool simple at first and allow the model to make decisions for me on how best to implement said tool. At the time of writing (December 2026), models need less upfront instruction to perform well. For example, <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Anthropic reported</a> that Claude Code removed over 80% of its system prompt for newer models, with no measurable loss on coding evaluations. Therefore, I started LeoSmith with a short prompt.</p>
 <p>Once I had the MVP, I ran a quick smoke test: I compiled a small set of generated programs and looked for errors. Then I asked the model which Leo features LeoSmith did not support, and told it to add them in stages, from simple to complex. Claude planned the next development phases as follows:</p>
 <pre class="wrap"><code>1. Phase 1 (cheap): things that can't halt or are always runtime values. These need no exact semantics. Examples: block.height, self.caller and self.signer (runtime values); hashes and commitments (they can't halt, so the model only needs to know whether the inputs are constant); address values; const declarations; constant inputs.
 
@@ -230,7 +230,7 @@
 <h2>Using LeoSmith to Fuzz the Compiler</h2>
 <div>
 <p>Once I finished building LeoSmith, I used it to run a fuzz test with 49,500 programs against the compiler. LeoSmith’s programs are valid, so it is a bug if the compiler rejects one or panics. I also passed compiled programs to snarkVM, because it is a bug if snarkVM rejects what the compiler produced.</p>
-<p>This is a shortened version of the core of the test harness, which calls <code>check_one</code> for every seed (<a href="https://github.com/mrthankyou/leosmith/blob/main/leo-smith-check/src/main.rs">full source</a>):</p>
+<p>This is a shortened version of the core of the test harness, which calls <code>check_one</code> for every seed (<a href="https://github.com/mrthankyou/leosmith/blob/main/leo-smith-check/src/main.rs" target="_blank" rel="noopener">full source</a>):</p>
 <pre><code>enum Outcome {
     Nondeterministic,        // the same seed gave two different programs
     GeneratorPanic(String),  // LeoSmith itself crashed
@@ -280,26 +280,26 @@ fn check_one(seed: u64, cfg: &amp;leo_smith::Config, run_cases: bool) -&gt; Outc
 <p>In the fuzz test, 41,500 programs were set to stop after step 4a, and 8,000 were set to run in snarkVM (step 4b).</p>
 <p>While building LeoSmith and running the fuzz test, I identified 20 bugs that were submitted to the Aleo team. As of December 30, 2026, 12 of the 20 issues are closed as completed. In 10 of the 20 bugs, Leo rejects a valid program. In 6, Leo accepts a program that snarkVM rejects. Another 3 are compiler panics, and 1 is a wrong error message.</p>
 <ol>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29691">Compiler panic “Entered scopes out of order” after <code>else if false { }</code> is folded</a> (#29691)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29692">Compiler panic on an array element or struct field write inside a library function</a> (#29692)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29695">Unsuffixed negative literals: the signed minimum is rejected, and they never take a type from the other operand</a> (#29695)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29696">Compiler::compile succeeds although code generation reported an error (more than 32 mapping writes)</a> (#29696)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29697"><code>@no_inline</code> on a function without parameters emits a closure snarkVM cannot parse</a> (#29697)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29701">Compiler panic in ABI generation when an imported program declares a generic struct in a module</a> (#29701)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29702">A final block with only dead code compiles to an empty finalize that snarkVM rejects</a> (#29702)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29703">checksum and aleo::GENERATOR operands are emitted where snarkVM rejects them, so the program cannot be deployed</a> (#29703)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29715">A Final returned by an external call but never run compiles, then fails at deployment</a> (#29715)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29716">Inlining a final fn with a nested early return duplicates the code after it, inflating the finalize and its write count</a> (#29716)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29718">Reading a program’s storage from a module final fn fails after storage lowering (“unknown variable <code>s__</code>”)</a> (#29718)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29720">Optional types are qualified with a program name, so a Final capturing an optional, or a library using one, fails to type-check</a> (#29720)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29721">A <code>Final</code> bound inside a loop that never runs is reported as not consumed</a> (#29721)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29722">div_wrapped / rem_wrapped by a constant zero is reported as a “Type error”</a> (#29722)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29723"><code>std::</code> calls in an uncalled library function are “unknown” when the library declares a constant</a> (#29723)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29724">Casting a constant record literal to dyn record is rejected as a cast that “would fail”</a> (#29724)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29725">A call’s result is not coerced to <code>T?</code> where an optional is expected</a> (#29725)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29735">A finalize over snarkVM’s limit of 255 branch positions or 32 calls compiles, but snarkVM cannot load it</a> (#29735)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29736">“Unknown struct” when a generic function calls another that uses a generic struct declared at the program’s root</a> (#29736)</li>
-<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29737">Types of variables captured by <code>final { }</code> are written unresolved into the lifted function (generic struct members and instances)</a> (#29737)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29691" target="_blank" rel="noopener">Compiler panic “Entered scopes out of order” after <code>else if false { }</code> is folded</a> (#29691)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29692" target="_blank" rel="noopener">Compiler panic on an array element or struct field write inside a library function</a> (#29692)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29695" target="_blank" rel="noopener">Unsuffixed negative literals: the signed minimum is rejected, and they never take a type from the other operand</a> (#29695)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29696" target="_blank" rel="noopener">Compiler::compile succeeds although code generation reported an error (more than 32 mapping writes)</a> (#29696)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29697" target="_blank" rel="noopener"><code>@no_inline</code> on a function without parameters emits a closure snarkVM cannot parse</a> (#29697)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29701" target="_blank" rel="noopener">Compiler panic in ABI generation when an imported program declares a generic struct in a module</a> (#29701)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29702" target="_blank" rel="noopener">A final block with only dead code compiles to an empty finalize that snarkVM rejects</a> (#29702)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29703" target="_blank" rel="noopener">checksum and aleo::GENERATOR operands are emitted where snarkVM rejects them, so the program cannot be deployed</a> (#29703)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29715" target="_blank" rel="noopener">A Final returned by an external call but never run compiles, then fails at deployment</a> (#29715)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29716" target="_blank" rel="noopener">Inlining a final fn with a nested early return duplicates the code after it, inflating the finalize and its write count</a> (#29716)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29718" target="_blank" rel="noopener">Reading a program’s storage from a module final fn fails after storage lowering (“unknown variable <code>s__</code>”)</a> (#29718)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29720" target="_blank" rel="noopener">Optional types are qualified with a program name, so a Final capturing an optional, or a library using one, fails to type-check</a> (#29720)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29721" target="_blank" rel="noopener">A <code>Final</code> bound inside a loop that never runs is reported as not consumed</a> (#29721)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29722" target="_blank" rel="noopener">div_wrapped / rem_wrapped by a constant zero is reported as a “Type error”</a> (#29722)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29723" target="_blank" rel="noopener"><code>std::</code> calls in an uncalled library function are “unknown” when the library declares a constant</a> (#29723)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29724" target="_blank" rel="noopener">Casting a constant record literal to dyn record is rejected as a cast that “would fail”</a> (#29724)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29725" target="_blank" rel="noopener">A call’s result is not coerced to <code>T?</code> where an optional is expected</a> (#29725)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29735" target="_blank" rel="noopener">A finalize over snarkVM’s limit of 255 branch positions or 32 calls compiles, but snarkVM cannot load it</a> (#29735)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29736" target="_blank" rel="noopener">“Unknown struct” when a generic function calls another that uses a generic struct declared at the program’s root</a> (#29736)</li>
+<li><a href="https://github.com/aleo-labs-protocol/leo/issues/29737" target="_blank" rel="noopener">Types of variables captured by <code>final { }</code> are written unresolved into the lifted function (generic struct members and instances)</a> (#29737)</li>
 </ol>
 </div>
 </section>
@@ -308,8 +308,8 @@ fn check_one(seed: u64, cfg: &amp;leo_smith::Config, run_cases: bool) -&gt; Outc
 <h2>When Have You Tested Enough?</h2>
 <div>
 <p>When running this type of fuzz test, you must be aware of silent FNs (false negatives). An FN occurs when a test run reports no bug, yet the compiler still has one. This can happen because LeoSmith never generated a program that triggers it. When a compiler is bug-free, there is no such thing as an FN, because no bug exists. More often than not, though, there is a bug (although there’s no guarantee it’s a high-severity vulnerability).</p>
-<p>So how do you know when to stop testing? You can, of course, create an instrumented copy of the original compiler and then measure the code coverage. But that has limitations as well. Covered code can still have bugs. Regardless, tools like <a href="https://github.com/mrthankyou/gencov">GenCov</a> (shameless plug) show how much of the compiler a code generator reaches.</p>
-<p>Consider the Solidity compiler bug “<a href="https://www.soliditylang.org/blog/2022/06/15/inline-assembly-memory-side-effects-bug/">Inline Assembly Memory Side Effects</a>” from the list in the intro (introduced in version 0.8.13 and fixed in version 0.8.15). A specific program shape is required to trigger it. Below is a simplified version of the optimization pass, written in Python. It removes memory writes that are never read. To do this, it checks one block of code at a time:</p>
+<p>So how do you know when to stop testing? You can, of course, create an instrumented copy of the original compiler and then measure the code coverage. But that has limitations as well. Covered code can still have bugs. Regardless, tools like <a href="https://github.com/mrthankyou/gencov" target="_blank" rel="noopener">GenCov</a> (shameless plug) show how much of the compiler a code generator reaches.</p>
+<p>Consider the Solidity compiler bug “<a href="https://www.soliditylang.org/blog/2022/06/15/inline-assembly-memory-side-effects-bug/" target="_blank" rel="noopener">Inline Assembly Memory Side Effects</a>” from the list in the intro (introduced in version 0.8.13 and fixed in version 0.8.15). A specific program shape is required to trigger it. Below is a simplified version of the optimization pass, written in Python. It removes memory writes that are never read. To do this, it checks one block of code at a time:</p>
 <pre><code>def remove_unused_writes(block):
     kept = []
     for i, op in enumerate(block):
@@ -391,7 +391,7 @@ return (b, ck);</code></pre>
 <li><strong>Errors that cancel out:</strong> if a bug makes <code>a</code> one higher and <code>b</code> one lower, the sum is still 5.</li>
 </ul>
 <p>This is a known limit of checksums that only add values together.</p>
-<p>A strong checksum uses a hash. Leo has <a href="https://docs.leo-lang.org/language/operators/cryptographic_operators">Poseidon hash functions</a> that return a field and accept a struct, so the variables can be hashed together:</p>
+<p>A strong checksum uses a hash. Leo has <a href="https://docs.leo-lang.org/language/operators/cryptographic_operators" target="_blank" rel="noopener">Poseidon hash functions</a> that return a field and accept a struct, so the variables can be hashed together:</p>
 <pre><code>let ck: field = Poseidon4::hash_to_field(state);</code></pre>
 <p>Here, <code>state</code> is a struct that holds <code>a</code>, <code>b</code> and <code>x</code>. A swap or a cancelled error now changes the checksum, except for a very unlikely collision. The cost is that each program does more work.</p>
 </div>
@@ -410,39 +410,39 @@ return (b, ck);</code></pre>
 <div>
 <p><strong>Compiler testing</strong></p>
 <ul>
-<li><a href="https://www.soliditylang.org/blog/2025/10/21/the-road-to-core-solidity/">The Road to Core Solidity</a></li>
-<li><a href="https://github.com/argotorg/solidity/blob/develop/test/liblangutil/Scanner.cpp">Solidity scanner tests</a></li>
-<li><a href="https://github.com/argotorg/solidity/tree/develop/test/libyul/yulOptimizerTests">Solidity Yul optimizer tests</a></li>
-<li><a href="https://github.com/argotorg/solidity/tree/develop/test/cmdlineTests">Solidity command-line tests</a></li>
-<li><a href="https://github.com/argotorg/solidity/tree/develop/test/externalTests">Solidity external tests</a></li>
-<li><a href="https://github.com/argotorg/solidity/blob/develop/test/tools/afl_fuzzer.cpp">Solidity solfuzzer</a></li>
-<li><a href="https://llvm.org/docs/TestingGuide.html">LLVM testing guide</a></li>
-<li><a href="https://llvm.org/docs/FuzzingLLVM.html">LLVM fuzzers</a></li>
-<li><a href="https://rustc-dev-guide.rust-lang.org/tests/compiletest.html">Rust compiler: compiletest (mir-opt tests)</a></li>
-<li><a href="https://rustc-dev-guide.rust-lang.org/tests/ecosystem.html">Rust compiler: ecosystem tests (Crater)</a></li>
-<li><a href="https://rustc-dev-guide.rust-lang.org/fuzzing.html">Rust compiler: fuzzing</a></li>
-<li><a href="https://gcc.gnu.org/onlinedocs/gccint/C-Tests.html">GCC C torture tests</a></li>
-<li><a href="https://github.com/intel/yarpgen">YARPGen</a></li>
-<li><a href="https://github.com/cbeuw/rustlantis">Rustlantis</a></li>
-<li><a href="https://github.com/anza-xyz/sbpf/blob/main/fuzz/fuzz_targets/smart_jit_diff.rs">sBPF differential fuzzer</a></li>
-<li><a href="https://github.com/bytecodealliance/wasmtime/blob/main/fuzz/fuzz_targets/differential.rs">Wasmtime differential fuzzer</a></li>
-<li><a href="https://github.com/AliveToolkit/alive2">Alive2</a></li>
-<li><a href="https://2025.splashcon.org/details/OOPSLA/169/Translation-Validation-for-LLVM-s-AArch64-Backend">arm-tv: Translation Validation for LLVM’s AArch64 Backend</a></li>
-<li><a href="https://github.com/bytecodealliance/regalloc2/blob/main/src/checker.rs">regalloc2 register allocation checker</a></li>
-<li><a href="https://costa.fdi.ucm.es/papers/costa/forves.pdf">FORVES</a></li>
+<li><a href="https://www.soliditylang.org/blog/2025/10/21/the-road-to-core-solidity/" target="_blank" rel="noopener">The Road to Core Solidity</a></li>
+<li><a href="https://github.com/argotorg/solidity/blob/develop/test/liblangutil/Scanner.cpp" target="_blank" rel="noopener">Solidity scanner tests</a></li>
+<li><a href="https://github.com/argotorg/solidity/tree/develop/test/libyul/yulOptimizerTests" target="_blank" rel="noopener">Solidity Yul optimizer tests</a></li>
+<li><a href="https://github.com/argotorg/solidity/tree/develop/test/cmdlineTests" target="_blank" rel="noopener">Solidity command-line tests</a></li>
+<li><a href="https://github.com/argotorg/solidity/tree/develop/test/externalTests" target="_blank" rel="noopener">Solidity external tests</a></li>
+<li><a href="https://github.com/argotorg/solidity/blob/develop/test/tools/afl_fuzzer.cpp" target="_blank" rel="noopener">Solidity solfuzzer</a></li>
+<li><a href="https://llvm.org/docs/TestingGuide.html" target="_blank" rel="noopener">LLVM testing guide</a></li>
+<li><a href="https://llvm.org/docs/FuzzingLLVM.html" target="_blank" rel="noopener">LLVM fuzzers</a></li>
+<li><a href="https://rustc-dev-guide.rust-lang.org/tests/compiletest.html" target="_blank" rel="noopener">Rust compiler: compiletest (mir-opt tests)</a></li>
+<li><a href="https://rustc-dev-guide.rust-lang.org/tests/ecosystem.html" target="_blank" rel="noopener">Rust compiler: ecosystem tests (Crater)</a></li>
+<li><a href="https://rustc-dev-guide.rust-lang.org/fuzzing.html" target="_blank" rel="noopener">Rust compiler: fuzzing</a></li>
+<li><a href="https://gcc.gnu.org/onlinedocs/gccint/C-Tests.html" target="_blank" rel="noopener">GCC C torture tests</a></li>
+<li><a href="https://github.com/intel/yarpgen" target="_blank" rel="noopener">YARPGen</a></li>
+<li><a href="https://github.com/cbeuw/rustlantis" target="_blank" rel="noopener">Rustlantis</a></li>
+<li><a href="https://github.com/anza-xyz/sbpf/blob/main/fuzz/fuzz_targets/smart_jit_diff.rs" target="_blank" rel="noopener">sBPF differential fuzzer</a></li>
+<li><a href="https://github.com/bytecodealliance/wasmtime/blob/main/fuzz/fuzz_targets/differential.rs" target="_blank" rel="noopener">Wasmtime differential fuzzer</a></li>
+<li><a href="https://github.com/AliveToolkit/alive2" target="_blank" rel="noopener">Alive2</a></li>
+<li><a href="https://2025.splashcon.org/details/OOPSLA/169/Translation-Validation-for-LLVM-s-AArch64-Backend" target="_blank" rel="noopener">arm-tv: Translation Validation for LLVM’s AArch64 Backend</a></li>
+<li><a href="https://github.com/bytecodealliance/regalloc2/blob/main/src/checker.rs" target="_blank" rel="noopener">regalloc2 register allocation checker</a></li>
+<li><a href="https://costa.fdi.ucm.es/papers/costa/forves.pdf" target="_blank" rel="noopener">FORVES</a></li>
 </ul>
 <p><strong>Csmith and AI-produced programs</strong></p>
 <ul>
-<li>Csmith paper, PLDI 2011: <a href="https://www.doi.org/10.1145/1993316.1993532">DOI</a>, <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf">free preprint</a></li>
-<li><a href="https://github.com/TheAlgorithms/C">TheAlgorithms/C</a></li>
-<li><a href="https://en.wikipedia.org/wiki/N-gram">N-gram (Wikipedia)</a></li>
+<li>Csmith paper, PLDI 2011: <a href="https://www.doi.org/10.1145/1993316.1993532" target="_blank" rel="noopener">DOI</a>, <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf" target="_blank" rel="noopener">free preprint</a></li>
+<li><a href="https://github.com/TheAlgorithms/C" target="_blank" rel="noopener">TheAlgorithms/C</a></li>
+<li><a href="https://en.wikipedia.org/wiki/N-gram" target="_blank" rel="noopener">N-gram (Wikipedia)</a></li>
 </ul>
 <p><strong>LeoSmith</strong></p>
 <ul>
-<li><a href="https://github.com/mrthankyou/leosmith">LeoSmith</a></li>
-<li><a href="https://github.com/mrthankyou/gencov">GenCov</a></li>
-<li><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Unhobbling agent harnesses (Anthropic)</a></li>
-<li><a href="https://docs.leo-lang.org/language/operators/cryptographic_operators">Leo cryptographic operators (Poseidon hash functions)</a></li>
+<li><a href="https://github.com/mrthankyou/leosmith" target="_blank" rel="noopener">LeoSmith</a></li>
+<li><a href="https://github.com/mrthankyou/gencov" target="_blank" rel="noopener">GenCov</a></li>
+<li><a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses (Anthropic)</a></li>
+<li><a href="https://docs.leo-lang.org/language/operators/cryptographic_operators" target="_blank" rel="noopener">Leo cryptographic operators (Poseidon hash functions)</a></li>
 </ul>
 </div>
 </section>
