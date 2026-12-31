@@ -1,6 +1,6 @@
 # Blog
 
-Plain HTML and CSS. There is no framework and no build step. The read times come from one small script that you run after you change an article.
+Plain HTML and CSS. There is no framework and no build step. Two small scripts write the read times and the tags for shared links. You run them after you change an article.
 
 ## Look at it on your computer
 
@@ -12,8 +12,17 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 2. Change the title, the date and the text in the copy. Each `<section class="sec">` holds one title and its text: the title shows on the left. Copy a section to add one. A smaller heading (`<h3>`) stays in the text.
 3. In `index.html`, copy one `<article class="post">` block to the top of the list. Change its link, title, date and topic. The list has no description, only the title.
 4. Run `python3 read-time.py`. It writes the read time on each article and in the list.
+5. Run `python3 share-tags.py`. It writes the tags for shared links (see below).
 
 The read time is 238 words per minute, in full minutes. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
+
+## Shared links
+
+When someone shares a link, the Open Graph tags give the title, the text and the picture. `python3 share-tags.py` writes them in every page. Run it after you add a page, or after you change a `<title>`, a description or a date.
+
+- **Text:** the title and the description at the top of the page.
+- **Picture:** `assets/img/share.png`. For an article with its own picture, add `assets/img/share-my-article.png` for `articles/my-article.html`. The size is 1200 x 630.
+- **Domain:** it comes from `CNAME`. If the domain changes, change `CNAME` and run the script again.
 
 ## Code blocks
 
@@ -44,4 +53,4 @@ A link opens in a new tab when it has `target="_blank" rel="noopener"`. The temp
 
 ## What is not on the website
 
-GitHub Pages publishes this repo at the address in `CNAME`. It does not publish the `_template` folder, and `_config.yml` keeps this file and `read-time.py` off the website.
+GitHub Pages publishes this repo at the address in `CNAME`. It does not publish the `_template` folder, and `_config.yml` keeps this file, `read-time.py` and `share-tags.py` off the website.
