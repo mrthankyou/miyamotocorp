@@ -14,6 +14,7 @@ from html import escape, unescape
 from pathlib import Path
 
 SITE = 'thankyou'
+MAX_TITLE = 60  # search engines and apps cut longer titles
 HERE = Path(__file__).resolve().parent
 START, END = '  <!-- share tags: made by share-tags.py -->\n', '  <!-- end of share tags -->\n'
 OLD = re.compile(re.escape(START) + '.*?' + re.escape(END), re.S)
@@ -28,6 +29,9 @@ def tags(path, page, base):
     name = path.relative_to(HERE).as_posix()
     article = name.startswith('articles/')
     title = find(r'<title>(.*?)</title>', page).removesuffix(f', {SITE}')
+    length = len(find(r'<title>(.*?)</title>', page))
+    if length > MAX_TITLE:
+        print(f'{name}: the <title> has {length} characters, more than {MAX_TITLE}. Make it shorter.')
     text = find(r'<meta name="description" content="([^"]*)"', page)
     picture = HERE / 'assets/img' / f'share-{path.stem}.png'
     if not (article and picture.exists()):

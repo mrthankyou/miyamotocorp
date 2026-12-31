@@ -20,7 +20,7 @@ The read time is 238 words per minute, in full minutes. Code, tables and lists c
 
 When someone shares a link, the Open Graph tags give the title, the text and the picture. `python3 share-tags.py` writes them in every page. Run it after you add a page, or after you change a `<title>`, a description or a date.
 
-- **Text:** the title and the description at the top of the page.
+- **Text:** the `<title>` and the description at the top of the page. Keep the `<title>` at 60 characters or less, because apps cut longer ones. It can be shorter than the headline of the article.
 - **Picture:** `assets/img/share.png`. For an article with its own picture, add `assets/img/share-my-article.png` for `articles/my-article.html`. The size is 1200 x 630.
 - **Domain:** it comes from `CNAME`. If the domain changes, change `CNAME` and run the script again.
 
