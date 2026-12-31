@@ -129,7 +129,7 @@ pre.wrap { white-space: pre-wrap; }
 .links li { display: flex; }
 .links a { display: flex; align-items: center; gap: 10px; }
 .links img { flex: none; width: 18px; height: 18px; }
-.title { font-size: 15px; color: var(--soft); }
+.title { max-width: 12.5em; margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--soft); text-wrap: pretty; }
 .post h2, .job h2, .text h2 { font-size: 22px; line-height: var(--line); }
 .date, .facts { font-size: 15px; color: var(--soft); }
 .head h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.015em; }
@@ -182,11 +182,13 @@ pre.wrap { white-space: pre-wrap; }
   .text .sec h2 { position: sticky; top: 56px; align-self: start; }
 
   .head { position: relative; margin-bottom: calc(2 * var(--line)); }
-  .head .date { position: absolute; left: 0; top: 7px; }
+  .head .date { position: absolute; left: 0; top: 7px; width: calc((100% - 5 * var(--gap)) / 6); }
   .head h1, .head .facts, .lead, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
   /* Code is wider than the text: it goes almost to the right side of the window */
   .text .sec > div > pre:not(.wrap) { margin-right: -72px; }
 }
+/* Small computer windows: the date goes on two lines, so it does not touch the title */
+@media (max-width: 1160px) { .date { white-space: normal; } }
 /* Larger code where a line of 98 characters still fits */
 @media (min-width: 1360px) { pre code { font-size: 13px; line-height: 21px; } }
 @media (min-width: 1456px) { pre code { font-size: 14px; line-height: 22px; } }
@@ -198,7 +200,7 @@ pre.wrap { white-space: pre-wrap; }
   .side { position: relative; min-height: 72px; padding-left: 88px; margin-bottom: 24px; }
   .logo { position: absolute; left: 0; top: 0; width: 72px; height: 72px; }
   .name { margin: 0; font-size: 22px; line-height: 32px; }
-  .title { line-height: 22px; }
+  .title { margin-top: 0; }
   .links { margin: 0; font-size: 16px; line-height: 36px; }
   .links ul { display: flex; flex-wrap: wrap; column-gap: 18px; }
   .links a { gap: 7px; }
