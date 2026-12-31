@@ -131,6 +131,9 @@ pre.wrap { white-space: pre-wrap; }
 .date, .facts { font-size: 15px; color: var(--soft); }
 .head h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.015em; }
 .head .facts { margin-top: 14px; }
+/* The picture at the top of an article */
+.lead { max-width: var(--wide); margin-bottom: calc(2 * var(--line)); }
+.lead img { width: 100%; }
 .post h2 { max-width: 21em; }
 .role { font-weight: var(--bold); }
 .job .summary { margin-top: 14px; }
@@ -177,7 +180,7 @@ pre.wrap { white-space: pre-wrap; }
 
   .head { position: relative; margin-bottom: calc(2 * var(--line)); }
   .head .date { position: absolute; left: 0; top: 7px; }
-  .head h1, .head .facts, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
+  .head h1, .head .facts, .lead, .back, .note { margin-left: calc((100% - 5 * var(--gap)) / 6 + var(--gap)); }
   /* Code is wider than the text: it goes almost to the right side of the window */
   .text .sec > div > pre:not(.wrap) { margin-right: -72px; }
 }

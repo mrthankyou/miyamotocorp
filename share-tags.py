@@ -38,7 +38,7 @@ def tags(path, page, base):
     if not (article and picture.exists()):
         picture, alt = HERE / 'assets/img/share.png', f'{SITE}, security researcher and engineer'
     else:
-        alt = title
+        alt = find(r'<figure class="lead">\s*<img[^>]* alt="([^"]*)"', page) or title
     width, height = struct.unpack('>II', picture.read_bytes()[16:24])
     out = [
         ('property', 'og:type', 'article' if article else 'website'),
