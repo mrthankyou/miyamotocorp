@@ -16,12 +16,15 @@ Open `index.html` in a browser. If the fonts look different on an article page, 
 
 The read time is 238 words per minute, in full minutes. Code, tables and lists count. The title and a last section with the heading "Sources" do not count. To use a different speed, change the number at the top of `read-time.py`.
 
+For an article on another site, copy the Glider block in `index.html`. It has the year, the link, the topic and where the article is, and no read time.
+
 ## Shared links
 
 When someone shares a link, the Open Graph tags give the title, the text and the picture. `python3 share-tags.py` writes them in every page. Run it after you add a page, or after you change a `<title>`, a description or a date.
 
 - **Text:** the `<title>` and the description at the top of the page. Keep the `<title>` at 60 characters or less, because apps cut longer ones. It can be shorter than the headline of the article.
 - **Picture:** `assets/img/share.png`. For an article with its own picture, add `assets/img/share-my-article.png` for `articles/my-article.html`. The size is 1200 x 630.
+- **X account:** the name is in `X_ACCOUNT` at the top of `share-tags.py`.
 - **Domain:** it comes from `CNAME`. If the domain changes, change `CNAME` and run the script again.
 
 ## Code blocks

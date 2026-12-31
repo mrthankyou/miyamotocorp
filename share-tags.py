@@ -14,6 +14,7 @@ from html import escape, unescape
 from pathlib import Path
 
 SITE = 'thankyou'
+X_ACCOUNT = '@_mr_thank_you_'
 MAX_TITLE = 60  # search engines and apps cut longer titles
 HERE = Path(__file__).resolve().parent
 START, END = '  <!-- share tags: made by share-tags.py -->\n', '  <!-- end of share tags -->\n'
@@ -52,7 +53,11 @@ def tags(path, page, base):
     ]
     if article:
         out.append(('property', 'article:published_time', find(r'<time datetime="([^"]+)"', page)))
-    out.append(('name', 'twitter:card', 'summary_large_image'))
+    out += [
+        ('name', 'twitter:card', 'summary_large_image'),
+        ('name', 'twitter:site', X_ACCOUNT),
+        ('name', 'twitter:creator', X_ACCOUNT),
+    ]
     for _, key, value in out:
         if not value:
             print(f'{name}: no value for {key}')
