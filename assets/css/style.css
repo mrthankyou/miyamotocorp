@@ -126,6 +126,9 @@ pre.wrap { white-space: pre-wrap; }
 /* ---------- Quiet columns ---------- */
 .name, .links { margin-top: var(--line); }
 .name { font-weight: var(--bold); }
+.links li { display: flex; }
+.links a { display: flex; align-items: center; gap: 10px; }
+.links img { flex: none; width: 18px; height: 18px; }
 .title { font-size: 15px; color: var(--soft); }
 .post h2, .job h2, .text h2 { font-size: 22px; line-height: var(--line); }
 .date, .facts { font-size: 15px; color: var(--soft); }
@@ -198,6 +201,7 @@ pre.wrap { white-space: pre-wrap; }
   .title { line-height: 22px; }
   .links { margin: 0; font-size: 16px; line-height: 36px; }
   .links ul { display: flex; flex-wrap: wrap; column-gap: 18px; }
+  .links a { gap: 7px; }
   .top { margin-bottom: 36px; font-size: 17px; }
   .top ul { gap: 28px; }
   .top a { display: block; padding: 8px 0; }

@@ -52,6 +52,7 @@ A link opens in a new tab when it has `target="_blank" rel="noopener"`. The temp
 - Your logo is `assets/img/logo.jpg`. If your logo has a different name, change that name in each HTML file.
 - `assets/js/lines.js` keeps each line of text to 10 words or fewer. `assets/js/code.js` colors the code and wraps long lines of code on small screens.
 - Code blocks are wider than the text, so that long lines fit. Pictures and tables are as wide as the text.
+- The icons of the sidebar links are `github.svg`, `x.svg` and `email.svg` in `assets/img/`. The GitHub and X marks are from Simple Icons (CC0). Their color is in each file.
 - The sidebar and the top links are in each HTML file. If you change them, change every file.
 - Browsers keep the old look for about 10 minutes. To show a change at once, raise the number after `?v=` in each HTML file.
 
